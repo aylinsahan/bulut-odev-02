@@ -67,8 +67,8 @@
       <div class="timeline">
         <div class="tl-item"><span>1</span><p>Site yalnızca <strong>HTML ve CSS</strong> ile yazıldı; sunucu tarafı kod yok.</p></div>
         <div class="tl-item"><span>2</span><p>Dosyalar bir <strong>GitHub</strong> deposuna yüklendi.</p></div>
-        <div class="tl-item"><span>3</span><p><strong>GitHub Pages</strong> etkinleştirildi; site <code>github.io</code> alt alan adında yayına alındı.</p></div>
-        <div class="tl-item"><span>4</span><p><strong>Enforce HTTPS</strong> açık: bağlantı ücretsiz TLS sertifikasıyla şifreleniyor.</p></div>
+        <div class="tl-item"><span>3</span><p>Depo <strong>Cloudflare Pages</strong>'e bağlandı; her commit'te site otomatik olarak <code>pages.dev</code> alt alan adına yayınlanıyor.</p></div>
+        <div class="tl-item"><span>4</span><p><strong>HTTPS</strong> otomatik: Cloudflare ücretsiz TLS sertifikası sağlıyor, site küresel ağı ve DDoS korumasıyla sunuluyor.</p></div>
       </div>
       <table>
         <thead><tr><th>Ölçüt</th><th>GitHub Pages</th><th>Cloudflare Pages</th><th>Netlify (Free)</th></tr></thead>
@@ -76,6 +76,7 @@
           <tr><td>Ücret</td><td>Ücretsiz</td><td>Ücretsiz</td><td>Ücretsiz (300 kredi/ay)</td></tr>
           <tr><td>Trafik</td><td>100 GB/ay (esnek)</td><td>Sınırsız</td><td>Krediden düşer</td></tr>
           <tr><td>HTTPS</td><td>Otomatik</td><td>Otomatik</td><td>Otomatik</td></tr>
+          <tr><td>Ek güvenlik</td><td>2FA, dal koruma</td><td>DDoS koruması, WAF</td><td>Güvenlik başlıkları</td></tr>
         </tbody>
       </table>
     </section>
@@ -87,7 +88,7 @@
   </main>
 
   <footer>
-    <p>© 2026 Aylin Şahan · Eğitim amaçlı hazırlanmıştır · GitHub Pages üzerinde HTTPS ile yayınlanmaktadır.</p>
+    <p>© 2026 Aylin Şahan · Eğitim amaçlı hazırlanmıştır · Cloudflare Pages üzerinde HTTPS ile yayınlanmaktadır.</p>
   </footer>
 </body>
 </html>
