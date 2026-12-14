@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulut Notlarım | Aylin Şahan</title>
+  <meta name="description" content="Bulut Teknolojileri Eğitimi – Ödev 02: AWS VPC, Route 53 ve statik web sitesi yayınlama notları.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <span class="logo">☁ Bulut Notlarım</span>
+      <ul>
+        <li><a href="#vpc">VPC</a></li>
+        <li><a href="#route53">Route 53</a></li>
+        <li><a href="#yayin">Yayınlama</a></li>
+        <li><a href="index.html">CV</a></li>
+      </ul>
+    </nav>
+    <div class="hero-text">
+      <p class="eyebrow">Bulut Teknolojileri Eğitimi · Ödev 02</p>
+      <h1>Sunucusuz bir projeyi<br>internete taşımak</h1>
+      <p>AWS ağ temelleri, DNS'in görevi ve bu sitenin ücretsiz, HTTPS destekli bir platformda nasıl yayınlandığına dair kısa notlar.</p>
+      <a class="btn" href="#yayin">Bu site nasıl yayınlandı? ↓</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="vpc" class="card-grid">
+      <h2>AWS VPC kısaca</h2>
+      <article class="card">
+        <h3>Mantıksal izole ağ</h3>
+        <p>VPC, AWS hesabıma ait sanal bir veri merkezi ağı gibidir. IP aralığını (CIDR) ben belirlerim, başka hesapların ağlarından yalıtılmıştır.</p>
+      </article>
+      <article class="card">
+        <h3>Public / Private subnet</h3>
+        <p>Dışarıya açık kaynaklar public subnet'e, veritabanı gibi gizli kalması gerekenler private subnet'e yerleştirilir.</p>
+      </article>
+      <article class="card">
+        <h3>Route table + IGW</h3>
+        <p><code>0.0.0.0/0 → Internet Gateway</code> rotası olan subnet internete çıkabilir. Private subnet'ler dışarıya NAT Gateway ile çıkar.</p>
+      </article>
+      <article class="card">
+        <h3>Security Group & NACL</h3>
+        <p>Security Group kaynak düzeyinde, durum bilgili (stateful) bir güvenlik duvarıdır. NACL subnet düzeyinde ve durumsuz (stateless) çalışır.</p>
+      </article>
+    </section>
+
+    <section id="route53" class="split">
+      <div>
+        <h2>Route 53 ve DNS</h2>
+        <p>Tarayıcıya bir alan adı yazdığımızda bilgisayar önce o adın IP adresini öğrenmek zorundadır. DNS bu "isimden adrese" çeviriyi yapan, internetin telefon rehberidir.</p>
+        <p>Route 53 ise AWS'nin DNS servisidir: alan adı kaydı, DNS kayıtlarının yönetimi, sağlık kontrolü ve gecikme/konum/ağırlık bazlı trafik yönlendirme yapar.</p>
+      </div>
+      <ol class="steps">
+        <li><strong>Tarayıcı</strong> ve işletim sistemi önbelleğe bakar.</li>
+        <li><strong>Çözümleyici (resolver)</strong> kök sunucuya sorar.</li>
+        <li>Kök sunucu <strong>TLD</strong> (.com, .io) sunucusunu gösterir.</li>
+        <li>TLD, alan adının <strong>yetkili ad sunucusunu</strong> gösterir (ör. Route 53).</li>
+        <li>Yetkili sunucu <strong>IP adresini</strong> döndürür; tarayıcı bağlanır.</li>
+      </ol>
+    </section>
+
+    <section id="yayin">
+      <h2>Bu site nasıl yayınlandı?</h2>
+      <div class="timeline">
+        <div class="tl-item"><span>1</span><p>Site yalnızca <strong>HTML ve CSS</strong> ile yazıldı; sunucu tarafı kod yok.</p></div>
+        <div class="tl-item"><span>2</span><p>Dosyalar bir <strong>GitHub</strong> deposuna yüklendi.</p></div>
+        <div class="tl-item"><span>3</span><p>Depo <strong>Cloudflare Pages</strong>'e bağlandı; her commit'te site otomatik olarak <code>pages.dev</code> alt alan adına yayınlanıyor.</p></div>
+        <div class="tl-item"><span>4</span><p><strong>HTTPS</strong> otomatik: Cloudflare ücretsiz TLS sertifikası sağlıyor, site küresel ağı ve DDoS korumasıyla sunuluyor.</p></div>
+      </div>
+      <table>
+        <thead><tr><th>Ölçüt</th><th>GitHub Pages</th><th>Cloudflare Pages</th><th>Netlify (Free)</th></tr></thead>
+        <tbody>
+          <tr><td>Ücret</td><td>Ücretsiz</td><td>Ücretsiz</td><td>Ücretsiz (300 kredi/ay)</td></tr>
+          <tr><td>Trafik</td><td>100 GB/ay (esnek)</td><td>Sınırsız</td><td>Krediden düşer</td></tr>
+          <tr><td>HTTPS</td><td>Otomatik</td><td>Otomatik</td><td>Otomatik</td></tr>
+          <tr><td>Ek güvenlik</td><td>2FA, dal koruma</td><td>DDoS koruması, WAF</td><td>Güvenlik başlıkları</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="hakkimda" class="about">
+      <h2>Hakkımda</h2>
+      <p>Merhaba, ben <strong>Aylin Şahan</strong>. 2013'ten beri C# / .NET ile backend geliştiriyorum; şu sıralar bulut altyapısı ve DevOps üzerine çalışıyorum.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Aylin Şahan · Eğitim amaçlı hazırlanmıştır · Cloudflare Pages üzerinde HTTPS ile yayınlanmaktadır.</p>
+  </footer>
+</body>
+</html>
